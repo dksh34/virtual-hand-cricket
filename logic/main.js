@@ -37,7 +37,11 @@ function resolveTossThrow(playerNum, cpuNum) {
   const sum = playerNum + cpuNum;
   const result = sum % 2 === 0 ? "EVEN" : "ODD";
 
-  if (result === gameState.tossCall) {
+  const playerWonToss =
+    (gameState.tossCaller === "PLAYER" && result === gameState.tossCall) ||
+    (gameState.tossCaller === "CPU" && result !== gameState.tossCall);
+
+  if (playerWonToss) {
     gameState.phase = "TOSS_CHOICE";
     toggleControls("TOSS_CHOICE");
     setStatusText(`${playerNum} + ${cpuNum} = ${sum} (${result})! You won the toss!`);
@@ -62,8 +66,17 @@ function startMatch(choice, keepStatus = false) {
 function initGame() {
   resetGameState();
   updateScoreboardUI();
-  toggleControls("TOSS_CALL");
-  setStatusText("Toss Time! Call Odd or Even:");
+
+  if (gameState.tossCaller === "PLAYER") {
+    toggleControls("TOSS_CALL");
+    setStatusText("Your Toss! Call Odd or Even:");
+  } else {
+    const cpuCall = Math.random() < 0.5 ? "ODD" : "EVEN";
+    gameState.tossCall = cpuCall;
+    gameState.phase = "TOSS_THROW";
+    toggleControls("PLAY");
+    setStatusText(`Computer's Toss! It called ${cpuCall}. Throw a hand (0–9)!`);
+  }
 }
 
 window.addEventListener("DOMContentLoaded", initGame);

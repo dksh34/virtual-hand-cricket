@@ -1,5 +1,8 @@
+let matchNumber = 0;
+
 const gameState = {
   phase: "TOSS_CALL",
+  tossCaller: "PLAYER", // Alternates "PLAYER" and "CPU" every match
   tossCall: null,
   playerRole: "BAT",
   playerScore: 0,
@@ -10,6 +13,8 @@ const gameState = {
 };
 
 function resetGameState() {
+  matchNumber += 1;
+  gameState.tossCaller = matchNumber % 2 === 1 ? "PLAYER" : "CPU";
   gameState.phase = "TOSS_CALL";
   gameState.tossCall = null;
   gameState.playerRole = "BAT";
