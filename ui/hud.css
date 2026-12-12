@@ -1,4 +1,6 @@
 .hud {
+  position: relative;
+  z-index: 20;
   width: 100%;
   max-width: 650px;
   display: flex;
@@ -13,36 +15,53 @@
 }
 
 .status-text {
+  position: relative;
+  z-index: 20;
   font-size: 22px;
   font-weight: 800;
   text-align: center;
-  margin: 10px 0;
+  margin-top: 8px;
+  background: rgba(253, 246, 227, 0.85);
+  padding: 6px 16px;
+  border-radius: 12px;
 }
 
 .arena {
   flex: 1;
   width: 100%;
-  max-width: 650px;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 24px;
+}
+
+.center-controls {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 25;
+}
+
+.bottom-controls {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
 }
 
 .controls-row {
   display: flex;
-  gap: 14px;
+  gap: 18px;
   justify-content: center;
-  margin-bottom: 12px;
 }
 
 .controls-row button {
-  padding: 12px 28px;
-  font-size: 18px;
+  padding: 14px 34px;
+  font-size: 20px;
   font-weight: 800;
   border: 3px solid #5c4328;
-  border-radius: 14px;
+  border-radius: 16px;
   background: #fdf6e3;
   color: #5c4328;
   cursor: pointer;
@@ -55,23 +74,31 @@
 }
 
 .number-pad {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
   display: grid;
-  grid-template-columns: repeat(5, 64px);
+  grid-template-columns: repeat(5, 62px);
   gap: 10px;
   justify-content: center;
-  margin-bottom: 10px;
+  background: rgba(253, 246, 227, 0.9);
+  padding: 10px;
+  border-radius: 18px;
+  border: 2px solid #5c4328;
 }
 
 .number-pad button {
-  height: 54px;
+  height: 50px;
   font-size: 20px;
   font-weight: 900;
   border: 3px solid #5c4328;
-  border-radius: 14px;
+  border-radius: 12px;
   background: #fdf6e3;
   color: #5c4328;
   cursor: pointer;
-  box-shadow: 0 4px 0 #5c4328;
+  box-shadow: 0 3px 0 #5c4328;
 }
 
 .number-pad button:hover {
@@ -79,6 +106,6 @@
 }
 
 .number-pad button:active {
-  transform: translateY(3px);
+  transform: translateY(2px);
   box-shadow: 0 1px 0 #5c4328;
 }

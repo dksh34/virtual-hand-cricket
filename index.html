@@ -22,19 +22,20 @@
     <div class="hand-box cpu-box">
       <img id="cpu-hand" src="hands/images/0.png" alt="Computer Hand" />
     </div>
+
+    <div id="toss-panel" class="controls-row center-controls">
+      <button onclick="pickOddEven('ODD')">Odd</button>
+      <button onclick="pickOddEven('EVEN')">Even</button>
+    </div>
+
+    <div id="role-panel" class="controls-row center-controls" style="display: none;">
+      <button onclick="startMatch('BAT')">Bat First</button>
+      <button onclick="startMatch('BOWL')">Bowl First</button>
+    </div>
+
     <div class="hand-box player-box">
       <img id="player-hand" src="hands/images/0.png" alt="Your Hand" />
     </div>
-  </div>
-
-  <div id="toss-panel" class="controls-row">
-    <button onclick="pickOddEven('ODD')">Odd</button>
-    <button onclick="pickOddEven('EVEN')">Even</button>
-  </div>
-
-  <div id="role-panel" class="controls-row" style="display: none;">
-    <button onclick="startMatch('BAT')">Bat First</button>
-    <button onclick="startMatch('BOWL')">Bowl First</button>
   </div>
 
   <div id="number-pad" class="number-pad" style="display: none;">
@@ -50,7 +51,7 @@
     <button onclick="handleThrowInput(9)">9</button>
   </div>
 
-  <div class="controls-row">
+  <div class="controls-row bottom-controls">
     <button id="restart-btn" onclick="initGame()" style="display: none;">Restart Match</button>
   </div>
 

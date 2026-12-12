@@ -1,17 +1,28 @@
 .hand-box {
-  width: 140px;
-  height: 140px;
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 40vh;
+  max-height: 360px;
   display: flex;
   justify-content: center;
-  align-items: center;
-  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.cpu-box {
+  top: 0;
+  align-items: flex-start;
+}
+
+.player-box {
+  bottom: 0;
+  align-items: flex-end;
 }
 
 .hand-box img {
-  max-width: 140px;
-  max-height: 140px;
+  height: 100%;
   width: auto;
-  height: auto;
   object-fit: contain;
   mix-blend-mode: multiply;
   transition: transform 0.15s ease;
@@ -19,4 +30,9 @@
 
 .cpu-box img {
   transform: rotate(180deg);
+  object-position: bottom center;
+}
+
+.player-box img {
+  object-position: bottom center;
 }
