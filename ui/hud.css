@@ -114,3 +114,9 @@
   transform: translateY(2px);
   box-shadow: 0 1px 0 #5c4328;
 }
+
+.number-pad button.key-active {
+  background: #e6cfa3;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #5c4328;
+}
