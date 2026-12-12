@@ -1,19 +1,11 @@
-const playerHandEl = document.getElementById("player-hand");
-const botHandEl = document.getElementById("bot-hand");
+function animateHandThrow(playerNum, cpuNum, callback) {
+  const playerImg = document.getElementById("player-hand");
+  const cpuImg = document.getElementById("cpu-hand");
 
-function animateHandThrow(playerNum, botNum, onRevealComplete) {
-  playerHandEl.classList.add("retreat");
-  botHandEl.classList.add("retreat");
+  if (playerImg) playerImg.src = `hands/${playerNum}.png`;
+  if (cpuImg) cpuImg.src = `hands/${cpuNum}.png`;
 
   setTimeout(() => {
-    playerHandEl.src = `hands/images/${playerNum}.png`;
-    botHandEl.src = `hands/images/${botNum}.png`;
-
-    playerHandEl.classList.remove("retreat");
-    botHandEl.classList.remove("retreat");
-
-    setTimeout(() => {
-      if (onRevealComplete) onRevealComplete();
-    }, 350);
-  }, 320);
+    if (callback) callback();
+  }, 250);
 }

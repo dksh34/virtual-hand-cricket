@@ -4,25 +4,51 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hand Cricket</title>
-  <link rel="stylesheet" href="background/background.css" />
-  <link rel="stylesheet" href="ui/hud.css" />
+  <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="hands/hands.css" />
   <link rel="stylesheet" href="effects/effects.css" />
 </head>
 <body id="game-body">
   <div class="hud">
-    <div class="score-label">score: <span id="score">0</span></div>
-    <div class="sub-label" id="target-box" style="display: none;">
-      target: <span id="target">0</span>
-    </div>
-    <div class="sub-label" id="role-label">batting (press numpad 0-9)</div>
+    <div>You: <strong id="player-score">0</strong></div>
+    <div id="target-display">1st Innings</div>
+    <div>Computer: <strong id="cpu-score">0</strong></div>
   </div>
 
-  <main class="arena">
-    <img id="bot-hand" class="hand top-hand" src="hands/images/0.png" alt="Computer Hand" />
-    <div id="fx-layer" class="fx-layer"></div>
-    <img id="player-hand" class="hand bottom-hand" src="hands/images/0.png" alt="Player Hand" />
-  </main>
+  <div id="status-text" class="status-text">Choose Bat or Bowl to start!</div>
+
+  <div class="arena">
+    <div class="hand-box cpu-box">
+      <img id="cpu-hand" src="hands/0.png" alt="Computer Hand" />
+    </div>
+    <div class="hand-box player-box">
+      <img id="player-hand" src="hands/0.png" alt="Your Hand" />
+    </div>
+  </div>
+
+  <div id="toss-panel" class="controls-row">
+    <button onclick="startMatch('BAT')">Bat First</button>
+    <button onclick="startMatch('BOWL')">Bowl First</button>
+  </div>
+
+  <div id="number-pad" class="number-pad" style="display: none;">
+    <button onclick="handleThrowInput(0)">0</button>
+    <button onclick="handleThrowInput(1)">1</button>
+    <button onclick="handleThrowInput(2)">2</button>
+    <button onclick="handleThrowInput(3)">3</button>
+    <button onclick="handleThrowInput(4)">4</button>
+    <button onclick="handleThrowInput(5)">5</button>
+    <button onclick="handleThrowInput(6)">6</button>
+    <button onclick="handleThrowInput(7)">7</button>
+    <button onclick="handleThrowInput(8)">8</button>
+    <button onclick="handleThrowInput(9)">9</button>
+  </div>
+
+  <div class="controls-row">
+    <button id="restart-btn" onclick="initGame()" style="display: none;">Restart Match</button>
+  </div>
+
+  <div id="fx-layer" class="fx-layer"></div>
 
   <script src="hands/hands.js"></script>
   <script src="effects/effects.js"></script>
