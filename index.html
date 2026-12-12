@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hand Cricket</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="background/background.css" />
+  <link rel="stylesheet" href="ui/hud.css" />
   <link rel="stylesheet" href="hands/hands.css" />
   <link rel="stylesheet" href="effects/effects.css" />
 </head>
@@ -15,18 +16,23 @@
     <div>Computer: <strong id="cpu-score">0</strong></div>
   </div>
 
-  <div id="status-text" class="status-text">Choose Bat or Bowl to start!</div>
+  <div id="status-text" class="status-text">Toss Time! Call Odd or Even:</div>
 
   <div class="arena">
     <div class="hand-box cpu-box">
-      <img id="cpu-hand" src="hands/0.png" alt="Computer Hand" />
+      <img id="cpu-hand" src="hands/images/0.png" alt="Computer Hand" />
     </div>
     <div class="hand-box player-box">
-      <img id="player-hand" src="hands/0.png" alt="Your Hand" />
+      <img id="player-hand" src="hands/images/0.png" alt="Your Hand" />
     </div>
   </div>
 
   <div id="toss-panel" class="controls-row">
+    <button onclick="pickOddEven('ODD')">Odd</button>
+    <button onclick="pickOddEven('EVEN')">Even</button>
+  </div>
+
+  <div id="role-panel" class="controls-row" style="display: none;">
     <button onclick="startMatch('BAT')">Bat First</button>
     <button onclick="startMatch('BOWL')">Bowl First</button>
   </div>

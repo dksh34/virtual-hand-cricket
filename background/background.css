@@ -1,14 +1,18 @@
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  user-select: none;
+  font-family: "Nunito", "Segoe UI", sans-serif;
 }
 
 body {
-  height: 100vh;
-  width: 100vw;
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 45%, #fff9e6 0%, #f5e6c4 65%, #e6cfa3 100%);
+  color: #5c4328;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
   overflow: hidden;
-  background: radial-gradient(circle at 45% 40%, #fff6df 0%, #fbe7bd 55%, #f4d69c 100%);
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  user-select: none;
 }
