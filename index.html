@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hand Cricket</title>
+  <link rel="stylesheet" href="background/background.css" />
+  <link rel="stylesheet" href="ui/hud.css" />
+  <link rel="stylesheet" href="hands/hands.css" />
+  <link rel="stylesheet" href="effects/effects.css" />
+</head>
+<body id="game-body">
+  <div class="hud">
+    <div class="score-label">score: <span id="score">0</span></div>
+    <div class="sub-label" id="target-box" style="display: none;">
+      target: <span id="target">0</span>
+    </div>
+    <div class="sub-label" id="role-label">batting (press numpad 0-9)</div>
+  </div>
+
+  <main class="arena">
+    <img id="bot-hand" class="hand top-hand" src="hands/images/0.png" alt="Computer Hand" />
+    <div id="fx-layer" class="fx-layer"></div>
+    <img id="player-hand" class="hand bottom-hand" src="hands/images/0.png" alt="Player Hand" />
+  </main>
+
+  <script src="hands/hands.js"></script>
+  <script src="effects/effects.js"></script>
+  <script src="logic/state.js"></script>
+  <script src="logic/random.js"></script>
+  <script src="logic/scoring.js"></script>
+  <script src="logic/input.js"></script>
+  <script src="logic/main.js"></script>
+</body>
+</html>

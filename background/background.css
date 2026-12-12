@@ -1,0 +1,14 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: radial-gradient(circle at 45% 40%, #fff6df 0%, #fbe7bd 55%, #f4d69c 100%);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}

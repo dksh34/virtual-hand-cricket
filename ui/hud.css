@@ -1,0 +1,18 @@
+.hud {
+  position: absolute;
+  top: 28px;
+  left: 36px;
+  z-index: 10;
+  color: #5c4328;
+  line-height: 1.5;
+}
+
+.score-label {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.sub-label {
+  font-size: 15px;
+  opacity: 0.75;
+}
