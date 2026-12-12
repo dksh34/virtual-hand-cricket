@@ -1,5 +1,5 @@
 function handleThrowInput(playerNum) {
-  if (gameState.isAnimating || gameState.phase === "GAME_OVER" || gameState.phase === "TOSS") {
+  if (gameState.isAnimating || gameState.phase === "GAME_OVER" || gameState.phase === "TOSS_CALL" || gameState.phase === "TOSS_CHOICE") {
     return;
   }
 
@@ -7,7 +7,11 @@ function handleThrowInput(playerNum) {
   const cpuNum = getCpuThrow();
 
   animateHandThrow(playerNum, cpuNum, () => {
-    resolveTurn(playerNum, cpuNum);
+    if (gameState.phase === "TOSS_THROW") {
+      resolveTossThrow(playerNum, cpuNum);
+    } else {
+      resolveTurn(playerNum, cpuNum);
+    }
     updateScoreboardUI();
     gameState.isAnimating = false;
   });
