@@ -10,13 +10,39 @@
   <link rel="stylesheet" href="effects/effects.css" />
 </head>
 <body id="game-body">
-  <div class="hud">
-    <div>You: <strong id="player-score">0</strong></div>
-    <div id="target-display">1st Innings</div>
-    <div>Computer: <strong id="cpu-score">0</strong></div>
+  <div id="start-screen" class="overlay-screen start-bg">
+    <div class="menu-card">
+      <h1>HAND CRICKET</h1>
+
+      <div class="setting-group">
+        <label>Difficulty</label>
+        <div class="btn-row">
+          <button class="opt-btn active" onclick="selectDifficulty('EASY', this)">Easy</button>
+          <button class="opt-btn" onclick="selectDifficulty('MEDIUM', this)">Medium</button>
+          <button class="opt-btn" onclick="selectDifficulty('HARD', this)">Hard</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <label>Match Format</label>
+        <div class="btn-row">
+          <button class="opt-btn active" onclick="selectMode('NORMAL', this)">Normal</button>
+          <button class="opt-btn" onclick="selectMode('SUPEROVER', this)">Super Over (6 Balls)</button>
+        </div>
+      </div>
+
+      <button class="primary-btn" onclick="launchGame()">PLAY MATCH</button>
+    </div>
   </div>
 
-  <div id="status-text" class="status-text">Toss Time! Call Odd or Even:</div>
+  <div class="hud">
+    <div>You: <strong id="player-score">0</strong></div>
+    <div>Computer: <strong id="cpu-score">0</strong></div>
+    <div id="target-display">1st Innings</div>
+    <div id="balls-display" style="display: none;">Balls Left: 6</div>
+  </div>
+
+  <div id="status-text" class="status-text">Your Toss! Call Odd or Even:</div>
 
   <div class="arena">
     <div class="hand-box cpu-box">
@@ -38,6 +64,16 @@
     </div>
   </div>
 
+  <div id="timer-box" class="timer-box" style="display: none;">
+    <div class="timer-header">
+      <span>Shot Clock</span>
+      <strong id="timer-text">5.0s</strong>
+    </div>
+    <div class="timer-track">
+      <div id="timer-fill" class="timer-fill"></div>
+    </div>
+  </div>
+
   <div id="number-pad" class="number-pad" style="display: none;">
     <button onclick="handleThrowInput(0)">0</button>
     <button onclick="handleThrowInput(1)">1</button>
@@ -51,14 +87,23 @@
     <button onclick="handleThrowInput(9)">9</button>
   </div>
 
-  <div class="controls-row bottom-controls">
-    <button id="restart-btn" onclick="initGame()" style="display: none;">Restart Match</button>
+  <div id="end-screen" class="overlay-screen end-bg" style="display: none;">
+    <div class="end-card">
+      <img id="end-banner-img" src="ui/images/won.png" alt="Match Result" class="end-banner-img" />
+      <h2 id="end-title">YOU WON!!</h2>
+      <p id="end-summary">You: 24 | Computer: 18</p>
+      <div class="btn-row">
+        <button class="primary-btn" onclick="playAgain()">Play Again</button>
+        <button class="opt-btn" onclick="returnToMenu()">Main Menu</button>
+      </div>
+    </div>
   </div>
 
   <div id="fx-layer" class="fx-layer"></div>
 
   <script src="hands/hands.js"></script>
   <script src="effects/effects.js"></script>
+  <script src="ui/timer.js"></script>
   <script src="logic/state.js"></script>
   <script src="logic/random.js"></script>
   <script src="logic/scoring.js"></script>

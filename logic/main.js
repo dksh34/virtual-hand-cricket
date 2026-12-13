@@ -119,3 +119,13 @@ function initGame() {
     startShotTimer();
   }
 }
+
+window.addEventListener("DOMContentLoaded", () => {
+  const startScreen = document.getElementById("start-screen");
+  if (startScreen) {
+    startScreen.style.display = "flex";
+    gameState.phase = "START";
+  } else {
+    initGame();
+  }
+});
