@@ -1,4 +1,4 @@
-=<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="effects/effects.css" />
 </head>
 <body id="game-body">
+  <!-- Startup Screen -->
   <div id="start-screen" class="overlay-screen start-bg">
     <div class="menu-card">
       <h1>HAND CRICKET</h1>
@@ -27,18 +28,58 @@
     </div>
   </div>
 
+  <!-- Are You Ready Screen -->
+  <div id="ready-screen" class="overlay-screen ready-bg" style="display: none;">
+    <div class="menu-card">
+      <img id="ready-role-img" src="ui/images/batting.png" alt="Role" class="role-banner-img" />
+      <h1 id="ready-title">ARE YOU READY?</h1>
+      <p id="ready-subtitle" class="ready-subtitle">You are Batting First!</p>
+      <button class="primary-btn" onclick="confirmReady()">LET'S GO!</button>
+    </div>
+  </div>
+
+  <!-- Full Wicket Out Screen -->
+  <div id="out-screen" class="overlay-screen end-bg" style="display: none;">
+    <div class="end-card">
+      <img src="ui/images/out.png" alt="Wicket Out" class="full-banner-img" />
+      <h2 id="out-title">WICKET OUT!</h2>
+      <p id="out-subtitle">Both threw the same number!</p>
+    </div>
+  </div>
+
+  <!-- Grand Won / Lost Screen -->
+  <div id="end-screen" class="overlay-screen end-bg" style="display: none;">
+    <div class="end-card">
+      <img id="end-banner-img" src="ui/images/won.png" alt="Match Result" class="full-banner-img" />
+      <h2 id="end-title">YOU WON!!</h2>
+      <p id="end-summary">You: 24 | Computer: 18</p>
+      <div class="btn-row">
+        <button class="primary-btn" onclick="playAgain()">Play Again</button>
+        <button class="opt-btn" onclick="returnToMenu()">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top-Left Scoreboard -->
   <div class="hud">
+    <div class="hud-role-row">
+      <img id="hud-role-img" src="ui/images/batting.png" alt="Role" class="hud-role-icon" style="display: none;" />
+      <strong id="role-display">Role: Toss</strong>
+    </div>
     <div>You: <strong id="player-score">0</strong></div>
     <div>Computer: <strong id="cpu-score">0</strong></div>
     <div id="target-display">1st Innings</div>
     <div id="balls-display" style="display: none;">Super Over Balls: 6</div>
   </div>
 
+  <!-- Top-Right Status -->
   <div id="status-text" class="status-text">Your Toss! Call Odd or Even:</div>
 
+  <!-- Hands Arena with Side Number Badges -->
   <div class="arena">
     <div class="hand-box cpu-box">
       <img id="cpu-hand" src="hands/images/0.png" alt="Computer Hand" />
+      <div id="cpu-num-badge" class="throw-badge cpu-badge" style="display: none;">0</div>
     </div>
 
     <div id="toss-panel" class="controls-row center-controls">
@@ -47,18 +88,20 @@
     </div>
 
     <div id="role-panel" class="controls-row center-controls" style="display: none;">
-      <button onclick="startMatch('BAT')">Bat First</button>
-      <button onclick="startMatch('BOWL')">Bowl First</button>
+      <button onclick="prepareMatch('BAT')">Bat First</button>
+      <button onclick="prepareMatch('BOWL')">Bowl First</button>
     </div>
 
     <div class="hand-box player-box">
       <img id="player-hand" src="hands/images/0.png" alt="Your Hand" />
+      <div id="player-num-badge" class="throw-badge player-badge" style="display: none;">0</div>
     </div>
   </div>
 
+  <!-- Shot Clock Above Bottom-Left Numpad -->
   <div id="timer-box" class="timer-box" style="display: none;">
     <div class="timer-header">
-      <span>Shot Clock</span>
+      <span id="timer-label">Shot Clock</span>
       <strong id="timer-text">5.0s</strong>
     </div>
     <div class="timer-track">
@@ -66,6 +109,7 @@
     </div>
   </div>
 
+  <!-- Bottom-Left Virtual Numpad -->
   <div id="number-pad" class="number-pad" style="display: none;">
     <button onclick="handleThrowInput(0)">0</button>
     <button onclick="handleThrowInput(1)">1</button>
@@ -77,18 +121,6 @@
     <button onclick="handleThrowInput(7)">7</button>
     <button onclick="handleThrowInput(8)">8</button>
     <button onclick="handleThrowInput(9)">9</button>
-  </div>
-
-  <div id="end-screen" class="overlay-screen end-bg" style="display: none;">
-    <div class="end-card">
-      <img id="end-banner-img" src="ui/images/won.png" alt="Match Result" class="end-banner-img" />
-      <h2 id="end-title">YOU WON!!</h2>
-      <p id="end-summary">You: 24 | Computer: 18</p>
-      <div class="btn-row">
-        <button class="primary-btn" onclick="playAgain()">Play Again</button>
-        <button class="opt-btn" onclick="returnToMenu()">Main Menu</button>
-      </div>
-    </div>
   </div>
 
   <div id="fx-layer" class="fx-layer"></div>
