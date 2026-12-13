@@ -1,50 +1,109 @@
 .fx-layer {
-  position: absolute;
+  position: fixed;
   inset: 0;
   display: flex;
   justify-content: center;
   align-items: center;
   pointer-events: none;
-  z-index: 30;
+  z-index: 40;
+}
+
+/* Subtle translucent feathered meme overlay */
+.subtle-meme {
+  position: fixed;
+  top: 38%;
+  width: 240px;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0) 74%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0) 74%);
+  pointer-events: none;
+  z-index: 3;
+  animation: memeGhostFloat 3.4s ease-in-out forwards;
+}
+
+.subtle-meme.left-side {
+  left: 7%;
+  --tilt: -5deg;
+}
+
+.subtle-meme.right-side {
+  right: 7%;
+  --tilt: 5deg;
+}
+
+@keyframes memeGhostFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92) rotate(var(--tilt));
+  }
+  20% {
+    opacity: 0.24;
+    transform: translateY(0px) scale(1) rotate(var(--tilt));
+  }
+  80% {
+    opacity: 0.22;
+    transform: translateY(-12px) scale(1.02) rotate(var(--tilt));
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-26px) scale(0.98) rotate(var(--tilt));
+  }
+}
+
+/* Custom Wicket Out Banner Image */
+.out-banner-img {
+  max-width: 440px;
+  width: 80%;
+  height: auto;
+  mix-blend-mode: multiply;
+  animation: outSlam 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes outSlam {
+  0% { opacity: 0; transform: scale(1.5); }
+  18% { opacity: 1; transform: scale(0.96); }
+  28% { opacity: 1; transform: scale(1); }
+  85% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.92); }
 }
 
 .callout {
-  font-size: 48px;
+  font-size: 52px;
   font-weight: 900;
   color: #5c4328;
   text-transform: uppercase;
-  animation: popBurst 1s ease-out forwards;
-}
-
-.callout-out {
-  color: #c93b2b;
-  font-size: 64px;
+  text-shadow: 0 3px 0 #fdf6e3;
+  animation: popBurst 0.95s ease-out forwards;
 }
 
 .callout-big {
   color: #d97724;
-  font-size: 56px;
+  font-size: 62px;
 }
 
 .callout-milestone {
   color: #2f7d4c;
-  font-size: 52px;
+  font-size: 56px;
 }
 
 @keyframes popBurst {
-  0% { opacity: 0; transform: scale(0.5); }
-  20% { opacity: 1; transform: scale(1.15); }
+  0% { opacity: 0; transform: scale(0.4); }
+  22% { opacity: 1; transform: scale(1.18); }
   80% { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: scale(0.9) translateY(-20px); }
+  100% { opacity: 0; transform: scale(0.9) translateY(-24px); }
 }
 
 @keyframes screenShake {
   0%, 100% { transform: translate(0, 0); }
-  25% { transform: translate(-8px, 5px); }
-  50% { transform: translate(8px, -5px); }
-  75% { transform: translate(-6px, -3px); }
+  20% { transform: translate(-10px, 6px); }
+  40% { transform: translate(10px, -6px); }
+  60% { transform: translate(-7px, -4px); }
+  80% { transform: translate(7px, 4px); }
 }
 
 .shake-screen {
-  animation: screenShake 0.35s ease-in-out;
+  animation: screenShake 0.4s ease-in-out;
 }

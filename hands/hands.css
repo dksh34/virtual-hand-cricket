@@ -9,23 +9,47 @@
   pointer-events: none;
   mix-blend-mode: multiply;
   z-index: 5;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .cpu-box {
   top: 0;
   align-items: flex-start;
+  animation: idleCpu 2.4s ease-in-out infinite;
 }
 
 .player-box {
   bottom: 0;
   align-items: flex-end;
+  animation: idlePlayer 2.4s ease-in-out infinite;
+}
+
+/* Wind-up slide off screen edges */
+.cpu-box.wind-up {
+  animation: none;
+  transform: translateX(-50%) translateY(-130px);
+  transition: transform 0.14s ease-in;
+}
+
+.player-box.wind-up {
+  animation: none;
+  transform: translateX(-50%) translateY(130px);
+  transition: transform 0.14s ease-in;
+}
+
+/* Impact reactions */
+.hand-box.celebrate {
+  animation: handPump 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hand-box.out-rattle {
+  animation: handRattle 0.4s ease-in-out;
 }
 
 .hand-box img {
   height: 100%;
   width: auto;
   object-fit: contain;
-  transition: transform 0.15s ease;
 }
 
 .cpu-box img {
@@ -35,4 +59,28 @@
 
 .player-box img {
   object-position: bottom center;
+}
+
+@keyframes idlePlayer {
+  0%, 100% { transform: translateX(-50%) translateY(0px); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+@keyframes idleCpu {
+  0%, 100% { transform: translateX(-50%) translateY(0px); }
+  50% { transform: translateX(-50%) translateY(-8px); }
+}
+
+@keyframes handPump {
+  0% { transform: translateX(-50%) scale(1); }
+  40% { transform: translateX(-50%) scale(1.14); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+
+@keyframes handRattle {
+  0%, 100% { transform: translateX(-50%); }
+  20% { transform: translateX(calc(-50% - 16px)); }
+  40% { transform: translateX(calc(-50% + 16px)); }
+  60% { transform: translateX(calc(-50% - 10px)); }
+  80% { transform: translateX(calc(-50% + 10px)); }
 }

@@ -1,11 +1,11 @@
 const playerScoreEl = document.getElementById("player-score");
 const cpuScoreEl = document.getElementById("cpu-score");
 const targetDisplayEl = document.getElementById("target-display");
+const ballsDisplayEl = document.getElementById("balls-display");
 const statusTextEl = document.getElementById("status-text");
 const tossPanelEl = document.getElementById("toss-panel");
 const rolePanelEl = document.getElementById("role-panel");
 const numberPadEl = document.getElementById("number-pad");
-const restartBtnEl = document.getElementById("restart-btn");
 
 function setStatusText(text) {
   if (statusTextEl) statusTextEl.textContent = text;
@@ -17,13 +17,49 @@ function updateScoreboardUI() {
   if (targetDisplayEl) {
     targetDisplayEl.textContent = gameState.target ? `Target: ${gameState.target}` : "1st Innings";
   }
+  if (ballsDisplayEl) {
+    if (gameState.mode === "SUPEROVER") {
+      ballsDisplayEl.style.display = "block";
+      ballsDisplayEl.textContent = `Balls Left: ${gameState.ballsLeft}`;
+    } else {
+      ballsDisplayEl.style.display = "none";
+    }
+  }
 }
 
 function toggleControls(mode) {
   if (tossPanelEl) tossPanelEl.style.display = mode === "TOSS_CALL" ? "flex" : "none";
   if (rolePanelEl) rolePanelEl.style.display = mode === "TOSS_CHOICE" ? "flex" : "none";
   if (numberPadEl) numberPadEl.style.display = mode === "PLAY" ? "grid" : "none";
-  if (restartBtnEl) restartBtnEl.style.display = mode === "RESTART" ? "inline-block" : "none";
+}
+
+function selectDifficulty(level, btn) {
+  gameState.difficulty = level;
+  btn.parentElement.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function selectMode(mode, btn) {
+  gameState.mode = mode;
+  btn.parentElement.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function launchGame() {
+  document.getElementById("start-screen").style.display = "none";
+  initGame();
+}
+
+function playAgain() {
+  document.getElementById("end-screen").style.display = "none";
+  initGame();
+}
+
+function returnToMenu() {
+  stopShotTimer();
+  document.getElementById("end-screen").style.display = "none";
+  document.getElementById("start-screen").style.display = "flex";
+  gameState.phase = "START";
 }
 
 function pickOddEven(call) {
@@ -31,6 +67,7 @@ function pickOddEven(call) {
   gameState.phase = "TOSS_THROW";
   toggleControls("PLAY");
   setStatusText(`You called ${call}! Throw a hand (0–9) for the toss.`);
+  startShotTimer();
 }
 
 function resolveTossThrow(playerNum, cpuNum) {
@@ -61,11 +98,14 @@ function startMatch(choice, keepStatus = false) {
   if (!keepStatus) {
     setStatusText(choice === "BAT" ? "Your turn to Bat!" : "Your turn to Bowl!");
   }
+  startShotTimer();
 }
 
 function initGame() {
   resetGameState();
   updateScoreboardUI();
+  document.getElementById("player-hand").src = "hands/images/0.png";
+  document.getElementById("cpu-hand").src = "hands/images/0.png";
 
   if (gameState.tossCaller === "PLAYER") {
     toggleControls("TOSS_CALL");
@@ -76,7 +116,6 @@ function initGame() {
     gameState.phase = "TOSS_THROW";
     toggleControls("PLAY");
     setStatusText(`Computer's Toss! It called ${cpuCall}. Throw a hand (0–9)!`);
+    startShotTimer();
   }
 }
-
-window.addEventListener("DOMContentLoaded", initGame);

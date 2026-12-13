@@ -1,6 +1,6 @@
 function flashPadButton(num) {
   const buttons = document.querySelectorAll("#number-pad button");
-  const targetBtn = buttons[num];
+  const targetBtn = buttons.item(num);
   if (!targetBtn) return;
 
   targetBtn.classList.add("key-active");
@@ -10,6 +10,7 @@ function flashPadButton(num) {
 function handleThrowInput(playerNum) {
   if (
     gameState.isAnimating ||
+    gameState.phase === "START" ||
     gameState.phase === "GAME_OVER" ||
     gameState.phase === "TOSS_CALL" ||
     gameState.phase === "TOSS_CHOICE"
@@ -17,6 +18,7 @@ function handleThrowInput(playerNum) {
     return;
   }
 
+  stopShotTimer();
   flashPadButton(playerNum);
   gameState.isAnimating = true;
   const cpuNum = getCpuThrow();
@@ -24,11 +26,17 @@ function handleThrowInput(playerNum) {
   animateHandThrow(playerNum, cpuNum, () => {
     if (gameState.phase === "TOSS_THROW") {
       resolveTossThrow(playerNum, cpuNum);
+      updateScoreboardUI();
+      gameState.isAnimating = false;
     } else {
-      resolveTurn(playerNum, cpuNum);
+      resolveTurn(playerNum, cpuNum, () => {
+        updateScoreboardUI();
+        gameState.isAnimating = false;
+        if (gameState.phase === "BATTING_1" || gameState.phase === "BATTING_2") {
+          startShotTimer();
+        }
+      });
     }
-    updateScoreboardUI();
-    gameState.isAnimating = false;
   });
 }
 
