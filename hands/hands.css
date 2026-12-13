@@ -24,7 +24,6 @@
   animation: idlePlayer 2.4s ease-in-out infinite;
 }
 
-/* Wind-up slide off screen edges */
 .cpu-box.wind-up {
   animation: none;
   transform: translateX(-50%) translateY(-130px);
@@ -37,7 +36,6 @@
   transition: transform 0.14s ease-in;
 }
 
-/* Impact reactions */
 .hand-box.celebrate {
   animation: handPump 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }

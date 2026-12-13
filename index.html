@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+=<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,19 +15,11 @@
       <h1>HAND CRICKET</h1>
 
       <div class="setting-group">
-        <label>Difficulty</label>
+        <label>Select Difficulty</label>
         <div class="btn-row">
           <button class="opt-btn active" onclick="selectDifficulty('EASY', this)">Easy</button>
           <button class="opt-btn" onclick="selectDifficulty('MEDIUM', this)">Medium</button>
           <button class="opt-btn" onclick="selectDifficulty('HARD', this)">Hard</button>
-        </div>
-      </div>
-
-      <div class="setting-group">
-        <label>Match Format</label>
-        <div class="btn-row">
-          <button class="opt-btn active" onclick="selectMode('NORMAL', this)">Normal</button>
-          <button class="opt-btn" onclick="selectMode('SUPEROVER', this)">Super Over (6 Balls)</button>
         </div>
       </div>
 
@@ -39,7 +31,7 @@
     <div>You: <strong id="player-score">0</strong></div>
     <div>Computer: <strong id="cpu-score">0</strong></div>
     <div id="target-display">1st Innings</div>
-    <div id="balls-display" style="display: none;">Balls Left: 6</div>
+    <div id="balls-display" style="display: none;">Super Over Balls: 6</div>
   </div>
 
   <div id="status-text" class="status-text">Your Toss! Call Odd or Even:</div>

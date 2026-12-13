@@ -8,7 +8,6 @@
   z-index: 40;
 }
 
-/* Subtle translucent feathered meme overlay */
 .subtle-meme {
   position: fixed;
   top: 38%;
@@ -53,7 +52,6 @@
   }
 }
 
-/* Custom Wicket Out Banner Image */
 .out-banner-img {
   max-width: 440px;
   width: 80%;

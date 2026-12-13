@@ -18,9 +18,9 @@ function updateScoreboardUI() {
     targetDisplayEl.textContent = gameState.target ? `Target: ${gameState.target}` : "1st Innings";
   }
   if (ballsDisplayEl) {
-    if (gameState.mode === "SUPEROVER") {
+    if (gameState.isSuperOver) {
       ballsDisplayEl.style.display = "block";
-      ballsDisplayEl.textContent = `Balls Left: ${gameState.ballsLeft}`;
+      ballsDisplayEl.textContent = `Super Over Balls: ${gameState.ballsLeft}`;
     } else {
       ballsDisplayEl.style.display = "none";
     }
@@ -35,12 +35,6 @@ function toggleControls(mode) {
 
 function selectDifficulty(level, btn) {
   gameState.difficulty = level;
-  btn.parentElement.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("active"));
-  btn.classList.add("active");
-}
-
-function selectMode(mode, btn) {
-  gameState.mode = mode;
   btn.parentElement.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("active"));
   btn.classList.add("active");
 }

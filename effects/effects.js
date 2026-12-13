@@ -2,12 +2,12 @@ const fxLayerEl = document.getElementById("fx-layer");
 const bodyEl = document.getElementById("game-body");
 
 const MEME_FILES = Array.of(
-  "effects/memes/meme1.png",
-  "effects/memes/meme2.png",
-  "effects/memes/meme3.png",
-  "effects/memes/meme4.png",
-  "effects/memes/meme5.png",
-  "effects/memes/meme6.png"
+  "effects/memes/1.png",
+  "effects/memes/2.png",
+  "effects/memes/3.png",
+  "effects/memes/4.png",
+  "effects/memes/5.png",
+  "effects/memes/6.png"
 );
 
 let lastMemeIndex = -1;
