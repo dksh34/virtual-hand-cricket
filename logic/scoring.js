@@ -7,6 +7,26 @@ function checkMilestone(score) {
   return null;
 }
 
+function showOutScreen(title, subtitle, onComplete) {
+  triggerScreenShake();
+  const outScreen = document.getElementById("out-screen");
+  const outTitle = document.getElementById("out-title");
+  const outSub = document.getElementById("out-subtitle");
+
+  if (outTitle) outTitle.textContent = title;
+  if (outSub) outSub.textContent = subtitle;
+  if (outScreen) outScreen.style.display = "flex";
+
+  setTimeout(() => {
+    if (outScreen) outScreen.style.display = "none";
+    if (gameState.playerRole === "BAT") {
+      playSubtleMeme(onComplete);
+    } else if (onComplete) {
+      onComplete();
+    }
+  }, 2600);
+}
+
 function resolveTurn(playerNum, cpuNum, onTurnDone) {
   gameState.playerHistory.push(playerNum);
   if (gameState.isSuperOver) {
@@ -16,8 +36,9 @@ function resolveTurn(playerNum, cpuNum, onTurnDone) {
   const isOut = playerNum === cpuNum;
 
   if (isOut) {
-    setStatusText("OUT!");
-    triggerOutSequence(() => {
+    const whoOut = gameState.playerRole === "BAT" ? "YOU'RE OUT!" : "COMPUTER IS OUT!";
+    setStatusText(whoOut);
+    showOutScreen(whoOut, `Both threw ${playerNum}!`, () => {
       endInnings();
       if (onTurnDone) onTurnDone();
     });
@@ -27,49 +48,60 @@ function resolveTurn(playerNum, cpuNum, onTurnDone) {
   if (gameState.playerRole === "BAT") {
     const runs = playerNum === 0 ? cpuNum : playerNum;
     gameState.playerScore += runs;
-    triggerRunFX(runs, gameState.playerScore);
+    setStatusText(`You threw ${playerNum}, CPU threw ${cpuNum} (+${runs} runs)`);
 
-    if (gameState.phase === "BATTING_2" && gameState.playerScore >= gameState.target) {
-      finishMatch("WIN");
-      if (onTurnDone) onTurnDone();
-      return;
-    }
+    triggerPlayerFX(runs, gameState.playerScore, () => {
+      if (gameState.phase === "BATTING_2" && gameState.playerScore >= gameState.target) {
+        finishMatch("WIN");
+        if (onTurnDone) onTurnDone();
+        return;
+      }
+      finishNormalBall(onTurnDone);
+    });
   } else {
     const runs = cpuNum === 0 ? playerNum : cpuNum;
     gameState.cpuScore += runs;
-    triggerRunFX(runs, gameState.cpuScore);
+    setStatusText(`CPU threw ${cpuNum}, You threw ${playerNum} (+${runs} runs)`);
+    if (runs > 0) triggerCallout(`+${runs}`);
 
     if (gameState.phase === "BATTING_2" && gameState.cpuScore >= gameState.target) {
-      finishMatch("LOSE");
-      if (onTurnDone) onTurnDone();
+      setTimeout(() => {
+        finishMatch("LOSE");
+        if (onTurnDone) onTurnDone();
+      }, 1500);
       return;
     }
+    finishNormalBall(onTurnDone);
   }
+}
 
+function finishNormalBall(onTurnDone) {
   if (gameState.isSuperOver && gameState.ballsLeft <= 0) {
     setStatusText("Super Over Innings Complete!");
     setTimeout(() => {
       endInnings();
       if (onTurnDone) onTurnDone();
-    }, 900);
+    }, 1500);
     return;
   }
 
-  if (onTurnDone) onTurnDone();
+  setTimeout(() => {
+    if (onTurnDone) onTurnDone();
+  }, 3000);
 }
 
-function triggerRunFX(runs, totalScore) {
+function triggerPlayerFX(runs, totalScore, onComplete) {
   const milestone = checkMilestone(totalScore);
   if (milestone) {
-    playEventFX("MILESTONE", milestone);
+    playPlayerActionFX("MILESTONE", milestone, onComplete);
   } else if (runs === 4) {
-    playEventFX("FOUR");
+    playPlayerActionFX("FOUR", 4, onComplete);
   } else if (runs === 6) {
-    playEventFX("SIX");
+    playPlayerActionFX("SIX", 6, onComplete);
   } else if (runs === 9) {
-    playEventFX("NINE");
-  } else if (runs > 0) {
-    playEventFX("RUNS", runs);
+    playPlayerActionFX("NINE", 9, onComplete);
+  } else {
+    playPlayerActionFX("RUNS", runs, onComplete);
   }
 }
 
@@ -78,15 +110,18 @@ function endInnings() {
     gameState.phase = "BATTING_2";
     gameState.lastMilestone = 0;
     gameState.ballsLeft = 6;
+    hideThrowBadges();
+    document.getElementById("player-hand").src = "hands/images/0.png";
+    document.getElementById("cpu-hand").src = "hands/images/0.png";
 
     if (gameState.playerRole === "BAT") {
       gameState.target = gameState.playerScore + 1;
       gameState.playerRole = "BOWL";
-      setStatusText(`Innings Break! Defend ${gameState.target} runs.`);
+      showReadyScreen("2ND INNINGS!", `Defend ${gameState.target} runs — You are Bowling!`);
     } else {
       gameState.target = gameState.cpuScore + 1;
       gameState.playerRole = "BAT";
-      setStatusText(`Innings Break! Chase ${gameState.target} runs.`);
+      showReadyScreen("2ND INNINGS!", `Chase ${gameState.target} runs — You are Batting!`);
     }
   } else {
     if (gameState.playerScore > gameState.cpuScore) {
@@ -107,41 +142,49 @@ function startSuperOver() {
   gameState.ballsLeft = 6;
   gameState.target = null;
   gameState.lastMilestone = 0;
+  hideThrowBadges();
 
-  triggerCallout("MATCH TIED! SUPER OVER!", "callout-milestone");
-  spawnSubtleMeme();
-  setStatusText(`SUPER OVER! ${gameState.playerRole === "BAT" ? "You Bat First (6 Balls)" : "You Bowl First (6 Balls)"}`);
-  updateScoreboardUI();
+  showReadyScreen(
+    "MATCH TIED! SUPER OVER!",
+    gameState.playerRole === "BAT" ? "6-Ball Tie-Breaker — You Bat First!" : "6-Ball Tie-Breaker — You Bowl First!"
+  );
 }
 
 function finishMatch(result) {
   gameState.phase = "GAME_OVER";
   stopShotTimer();
   toggleControls("NONE");
-  spawnSubtleMeme();
 
-  const endScreen = document.getElementById("end-screen");
-  const endImg = document.getElementById("end-banner-img");
-  const endTitle = document.getElementById("end-title");
-  const endSummary = document.getElementById("end-summary");
+  const showEndModal = () => {
+    const endScreen = document.getElementById("end-screen");
+    const endImg = document.getElementById("end-banner-img");
+    const endTitle = document.getElementById("end-title");
+    const endSummary = document.getElementById("end-summary");
 
-  if (endSummary) {
-    endSummary.textContent = `You: ${gameState.playerScore}  |  Computer: ${gameState.cpuScore}`;
-  }
+    if (endSummary) {
+      endSummary.textContent = `You: ${gameState.playerScore}  |  Computer: ${gameState.cpuScore}`;
+    }
+
+    if (result === "WIN") {
+      if (endImg) {
+        endImg.style.display = "inline-block";
+        endImg.src = "ui/images/won.png";
+      }
+      if (endTitle) endTitle.textContent = "YOU WON!!";
+    } else {
+      if (endImg) {
+        endImg.style.display = "inline-block";
+        endImg.src = "ui/images/lost.png";
+      }
+      if (endTitle) endTitle.textContent = "COMPUTER WINS!";
+    }
+
+    if (endScreen) endScreen.style.display = "flex";
+  };
 
   if (result === "WIN") {
-    if (endImg) {
-      endImg.style.display = "inline-block";
-      endImg.src = "ui/images/won.png";
-    }
-    if (endTitle) endTitle.textContent = "YOU WON!!";
-  } else if (result === "LOSE") {
-    if (endImg) {
-      endImg.style.display = "inline-block";
-      endImg.src = "ui/images/lost.png";
-    }
-    if (endTitle) endTitle.textContent = "COMPUTER WINS!";
+    playSubtleMeme(showEndModal);
+  } else {
+    showEndModal();
   }
-
-  if (endScreen) endScreen.style.display = "flex";
 }

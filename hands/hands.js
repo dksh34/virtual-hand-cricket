@@ -1,9 +1,30 @@
+function hideThrowBadges() {
+  const cpuBadge = document.getElementById("cpu-num-badge");
+  const playerBadge = document.getElementById("player-num-badge");
+  if (cpuBadge) cpuBadge.style.display = "none";
+  if (playerBadge) playerBadge.style.display = "none";
+}
+
+function showThrowBadges(playerNum, cpuNum) {
+  const cpuBadge = document.getElementById("cpu-num-badge");
+  const playerBadge = document.getElementById("player-num-badge");
+  if (cpuBadge) {
+    cpuBadge.textContent = cpuNum;
+    cpuBadge.style.display = "flex";
+  }
+  if (playerBadge) {
+    playerBadge.textContent = playerNum;
+    playerBadge.style.display = "flex";
+  }
+}
+
 function animateHandThrow(playerNum, cpuNum, callback) {
   const playerBox = document.querySelector(".player-box");
   const cpuBox = document.querySelector(".cpu-box");
   const playerImg = document.getElementById("player-hand");
   const cpuImg = document.getElementById("cpu-hand");
 
+  hideThrowBadges();
   if (playerImg) playerImg.src = "hands/images/0.png";
   if (cpuImg) cpuImg.src = "hands/images/0.png";
   if (playerBox) playerBox.classList.add("wind-up");
@@ -14,6 +35,7 @@ function animateHandThrow(playerNum, cpuNum, callback) {
     if (cpuImg) cpuImg.src = `hands/images/${cpuNum}.png`;
     if (playerBox) playerBox.classList.remove("wind-up");
     if (cpuBox) cpuBox.classList.remove("wind-up");
+    showThrowBadges(playerNum, cpuNum);
 
     setTimeout(() => {
       if (playerNum === cpuNum) {
@@ -23,8 +45,8 @@ function animateHandThrow(playerNum, cpuNum, callback) {
         triggerHandReaction(playerBox, "celebrate");
       }
       if (callback) callback();
-    }, 170);
-  }, 150);
+    }, 300);
+  }, 450);
 }
 
 function triggerHandReaction(el, className) {
@@ -32,5 +54,5 @@ function triggerHandReaction(el, className) {
   el.classList.remove(className);
   void el.offsetWidth;
   el.classList.add(className);
-  setTimeout(() => el.classList.remove(className), 460);
+  setTimeout(() => el.classList.remove(className), 500);
 }

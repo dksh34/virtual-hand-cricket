@@ -11,9 +11,16 @@ const MEME_FILES = Array.of(
 );
 
 let lastMemeIndex = -1;
+let isMemeActive = false;
 
-function spawnSubtleMeme() {
-  if (MEME_FILES.length === 0) return;
+function playSubtleMeme(onDone) {
+  if (MEME_FILES.length === 0 || isMemeActive) {
+    if (onDone) onDone();
+    return;
+  }
+
+  isMemeActive = true;
+  gameState.isPaused = true;
 
   let index = Math.floor(Math.random() * MEME_FILES.length);
   if (index === lastMemeIndex && MEME_FILES.length > 1) {
@@ -21,14 +28,28 @@ function spawnSubtleMeme() {
   }
   lastMemeIndex = index;
 
-  const side = Math.random() < 0.5 ? "left-side" : "right-side";
+  const stage = document.createElement("div");
+  stage.className = "subtle-meme-stage";
+
   const img = document.createElement("img");
   img.src = MEME_FILES.at(index);
-  img.className = `subtle-meme ${side}`;
-  img.onerror = () => img.remove();
-  document.body.appendChild(img);
+  img.className = "subtle-meme-full";
+  img.onerror = () => {
+    stage.remove();
+    isMemeActive = false;
+    gameState.isPaused = false;
+    if (onDone) onDone();
+  };
 
-  setTimeout(() => img.remove(), 3500);
+  stage.appendChild(img);
+  document.body.appendChild(stage);
+
+  setTimeout(() => {
+    stage.remove();
+    isMemeActive = false;
+    gameState.isPaused = false;
+    if (onDone) onDone();
+  }, 4200);
 }
 
 function triggerCallout(text, styleClass = "") {
@@ -36,26 +57,7 @@ function triggerCallout(text, styleClass = "") {
   el.className = `callout ${styleClass}`;
   el.textContent = text;
   fxLayerEl.appendChild(el);
-  setTimeout(() => el.remove(), 950);
-}
-
-function triggerOutSequence(onComplete) {
-  triggerScreenShake();
-  spawnSubtleMeme();
-
-  const img = document.createElement("img");
-  img.src = "ui/images/out.png";
-  img.className = "out-banner-img";
-  img.onerror = () => {
-    img.remove();
-    triggerCallout("OUT!", "callout-big");
-  };
-  fxLayerEl.appendChild(img);
-
-  setTimeout(() => {
-    img.remove();
-    if (onComplete) onComplete();
-  }, 1350);
+  setTimeout(() => el.remove(), 1300);
 }
 
 function triggerScreenShake() {
@@ -64,23 +66,32 @@ function triggerScreenShake() {
   bodyEl.classList.add("shake-screen");
 }
 
-function playEventFX(eventType, value = 0) {
+function playPlayerActionFX(eventType, value = 0, onComplete) {
   if (eventType === "FOUR") {
     triggerCallout("FOUR!", "callout-big");
-    if (Math.random() < 0.45) spawnSubtleMeme();
+    if (Math.random() < 0.45) {
+      playSubtleMeme(onComplete);
+      return;
+    }
   } else if (eventType === "SIX") {
     triggerCallout("SIXER!", "callout-big");
-    if (Math.random() < 0.65) spawnSubtleMeme();
+    if (Math.random() < 0.65) {
+      playSubtleMeme(onComplete);
+      return;
+    }
   } else if (eventType === "NINE") {
     triggerScreenShake();
     triggerCallout("9!", "callout-big");
-    spawnSubtleMeme();
+    playSubtleMeme(onComplete);
+    return;
   } else if (eventType === "MILESTONE") {
     triggerScreenShake();
     triggerCallout(`${value}!`, "callout-milestone");
-    spawnSubtleMeme();
-  } else if (eventType === "RUNS") {
+    playSubtleMeme(onComplete);
+    return;
+  } else if (eventType === "RUNS" && value > 0) {
     triggerCallout(`+${value}`);
-    if (Math.random() < 0.18) spawnSubtleMeme();
   }
+
+  if (onComplete) onComplete();
 }

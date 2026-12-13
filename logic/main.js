@@ -1,11 +1,14 @@
 const playerScoreEl = document.getElementById("player-score");
 const cpuScoreEl = document.getElementById("cpu-score");
+const roleDisplayEl = document.getElementById("role-display");
 const targetDisplayEl = document.getElementById("target-display");
 const ballsDisplayEl = document.getElementById("balls-display");
 const statusTextEl = document.getElementById("status-text");
 const tossPanelEl = document.getElementById("toss-panel");
 const rolePanelEl = document.getElementById("role-panel");
 const numberPadEl = document.getElementById("number-pad");
+
+let pendingPhaseAfterReady = "BATTING_1";
 
 function setStatusText(text) {
   if (statusTextEl) statusTextEl.textContent = text;
@@ -14,9 +17,26 @@ function setStatusText(text) {
 function updateScoreboardUI() {
   if (playerScoreEl) playerScoreEl.textContent = gameState.playerScore;
   if (cpuScoreEl) cpuScoreEl.textContent = gameState.cpuScore;
+
+  const hudRoleImg = document.getElementById("hud-role-img");
+  if (roleDisplayEl) {
+    if (gameState.phase === "BATTING_1" || gameState.phase === "BATTING_2") {
+      const isBat = gameState.playerRole === "BAT";
+      roleDisplayEl.textContent = isBat ? "You: Batting" : "You: Bowling";
+      if (hudRoleImg) {
+        hudRoleImg.src = isBat ? "ui/images/batting.png" : "ui/images/bowling.png";
+        hudRoleImg.style.display = "inline-block";
+      }
+    } else {
+      roleDisplayEl.textContent = "Role: Toss";
+      if (hudRoleImg) hudRoleImg.style.display = "none";
+    }
+  }
+
   if (targetDisplayEl) {
     targetDisplayEl.textContent = gameState.target ? `Target: ${gameState.target}` : "1st Innings";
   }
+
   if (ballsDisplayEl) {
     if (gameState.isSuperOver) {
       ballsDisplayEl.style.display = "block";
@@ -56,6 +76,38 @@ function returnToMenu() {
   gameState.phase = "START";
 }
 
+function showReadyScreen(titleText, subtitleText) {
+  pendingPhaseAfterReady = gameState.phase;
+  gameState.phase = "READY_SCREEN";
+  stopShotTimer();
+  toggleControls("NONE");
+
+  const readyScreen = document.getElementById("ready-screen");
+  const readyTitle = document.getElementById("ready-title");
+  const readySub = document.getElementById("ready-subtitle");
+  const readyRoleImg = document.getElementById("ready-role-img");
+
+  if (readyTitle) readyTitle.textContent = titleText;
+  if (readySub) readySub.textContent = subtitleText;
+  if (readyRoleImg) {
+    readyRoleImg.src = gameState.playerRole === "BAT" ? "ui/images/batting.png" : "ui/images/bowling.png";
+  }
+  if (readyScreen) readyScreen.style.display = "flex";
+}
+
+function confirmReady() {
+  document.getElementById("ready-screen").style.display = "none";
+  gameState.phase = pendingPhaseAfterReady;
+  hideThrowBadges();
+  document.getElementById("player-hand").src = "hands/images/0.png";
+  document.getElementById("cpu-hand").src = "hands/images/0.png";
+
+  toggleControls("PLAY");
+  updateScoreboardUI();
+  setStatusText(gameState.playerRole === "BAT" ? "Your turn to Bat!" : "Your turn to Bowl!");
+  startShotTimer();
+}
+
 function pickOddEven(call) {
   gameState.tossCall = call;
   gameState.phase = "TOSS_THROW";
@@ -72,31 +124,33 @@ function resolveTossThrow(playerNum, cpuNum) {
     (gameState.tossCaller === "PLAYER" && result === gameState.tossCall) ||
     (gameState.tossCaller === "CPU" && result !== gameState.tossCall);
 
-  if (playerWonToss) {
-    gameState.phase = "TOSS_CHOICE";
-    toggleControls("TOSS_CHOICE");
-    setStatusText(`${playerNum} + ${cpuNum} = ${sum} (${result})! You won the toss!`);
-  } else {
-    const cpuChoice = Math.random() < 0.5 ? "BAT" : "BOWL";
-    const playerRole = cpuChoice === "BAT" ? "BOWL" : "BAT";
-    setStatusText(`${playerNum} + ${cpuNum} = ${sum} (${result})! Computer won & chose to ${cpuChoice}.`);
-    startMatch(playerRole, true);
-  }
+  setStatusText(`${playerNum} + ${cpuNum} = ${sum} (${result})!`);
+
+  setTimeout(() => {
+    if (playerWonToss) {
+      gameState.phase = "TOSS_CHOICE";
+      toggleControls("TOSS_CHOICE");
+      setStatusText(`${playerNum} + ${cpuNum} = ${sum} (${result})! You won the toss!`);
+    } else {
+      const cpuChoice = Math.random() < 0.5 ? "BAT" : "BOWL";
+      const playerRole = cpuChoice === "BAT" ? "BOWL" : "BAT";
+      prepareMatch(playerRole, `Computer won the toss & chose to ${cpuChoice}!`);
+    }
+  }, 2200);
 }
 
-function startMatch(choice, keepStatus = false) {
+function prepareMatch(choice, customSubtitle = null) {
   gameState.playerRole = choice;
   gameState.phase = "BATTING_1";
-  toggleControls("PLAY");
-  updateScoreboardUI();
-  if (!keepStatus) {
-    setStatusText(choice === "BAT" ? "Your turn to Bat!" : "Your turn to Bowl!");
-  }
-  startShotTimer();
+  const sub =
+    customSubtitle ||
+    (choice === "BAT" ? "You won the toss — You are Batting First!" : "You won the toss — You are Bowling First!");
+  showReadyScreen("ARE YOU READY?", sub);
 }
 
 function initGame() {
   resetGameState();
+  hideThrowBadges();
   updateScoreboardUI();
   document.getElementById("player-hand").src = "hands/images/0.png";
   document.getElementById("cpu-hand").src = "hands/images/0.png";
