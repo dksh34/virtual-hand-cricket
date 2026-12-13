@@ -5,91 +5,71 @@
   justify-content: center;
   align-items: center;
   pointer-events: none;
-  z-index: 40;
+  z-index: 60;
 }
 
-.subtle-meme {
+.subtle-meme-stage {
   position: fixed;
-  top: 38%;
-  width: 240px;
-  height: 240px;
-  object-fit: cover;
-  border-radius: 50%;
-  mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0) 74%);
-  mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0) 74%);
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   pointer-events: none;
-  z-index: 3;
-  animation: memeGhostFloat 3.4s ease-in-out forwards;
+  z-index: 55;
 }
 
-.subtle-meme.left-side {
-  left: 7%;
-  --tilt: -5deg;
+.subtle-meme-full {
+  max-width: 66vw;
+  max-height: 66vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 18px;
+  mix-blend-mode: multiply;
+  animation: memeComeAtFace 4.2s ease-in-out forwards;
 }
 
-.subtle-meme.right-side {
-  right: 7%;
-  --tilt: 5deg;
-}
-
-@keyframes memeGhostFloat {
+@keyframes memeComeAtFace {
   0% {
     opacity: 0;
-    transform: translateY(16px) scale(0.92) rotate(var(--tilt));
+    transform: scale(0.72);
   }
-  20% {
-    opacity: 0.24;
-    transform: translateY(0px) scale(1) rotate(var(--tilt));
+  18% {
+    opacity: 0.45;
+    transform: scale(0.92);
   }
-  80% {
-    opacity: 0.22;
-    transform: translateY(-12px) scale(1.02) rotate(var(--tilt));
+  82% {
+    opacity: 0.45;
+    transform: scale(1.06);
   }
   100% {
     opacity: 0;
-    transform: translateY(-26px) scale(0.98) rotate(var(--tilt));
+    transform: scale(1.14);
   }
 }
 
-.out-banner-img {
-  max-width: 440px;
-  width: 80%;
-  height: auto;
-  mix-blend-mode: multiply;
-  animation: outSlam 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes outSlam {
-  0% { opacity: 0; transform: scale(1.5); }
-  18% { opacity: 1; transform: scale(0.96); }
-  28% { opacity: 1; transform: scale(1); }
-  85% { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: scale(0.92); }
-}
-
 .callout {
-  font-size: 52px;
+  font-size: 54px;
   font-weight: 900;
   color: #5c4328;
   text-transform: uppercase;
   text-shadow: 0 3px 0 #fdf6e3;
-  animation: popBurst 0.95s ease-out forwards;
+  animation: popBurst 0.9s ease-out forwards;
 }
 
 .callout-big {
   color: #d97724;
-  font-size: 62px;
+  font-size: 66px;
 }
 
 .callout-milestone {
   color: #2f7d4c;
-  font-size: 56px;
+  font-size: 60px;
 }
 
 @keyframes popBurst {
   0% { opacity: 0; transform: scale(0.4); }
-  22% { opacity: 1; transform: scale(1.18); }
+  20% { opacity: 1; transform: scale(1.18); }
   80% { opacity: 1; transform: scale(1); }
   100% { opacity: 0; transform: scale(0.9) translateY(-24px); }
 }
@@ -103,5 +83,5 @@
 }
 
 .shake-screen {
-  animation: screenShake 0.4s ease-in-out;
+  animation: screenShake 0.45s ease-in-out;
 }

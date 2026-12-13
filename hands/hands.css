@@ -1,53 +1,59 @@
 .hand-box {
   position: fixed;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) translateY(0);
   height: 50vh;
   max-height: 460px;
   display: flex;
   justify-content: center;
   pointer-events: none;
-  mix-blend-mode: multiply;
   z-index: 5;
-  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* KACHOW fast snap-in curve */
+  transition: transform 0.14s cubic-bezier(0.16, 1.35, 0.3, 1);
 }
 
 .cpu-box {
   top: 0;
   align-items: flex-start;
-  animation: idleCpu 2.4s ease-in-out infinite;
+  animation: idleCpu 2.6s ease-in-out infinite;
 }
 
 .player-box {
   bottom: 0;
   align-items: flex-end;
-  animation: idlePlayer 2.4s ease-in-out infinite;
+  animation: idlePlayer 2.6s ease-in-out infinite;
 }
 
+/* 3-second slow retract until hands completely disappear off screen */
 .cpu-box.wind-up {
   animation: none;
-  transform: translateX(-50%) translateY(-130px);
-  transition: transform 0.14s ease-in;
+  transform: translateX(-50%) translateY(-115%);
+  transition: transform 2.85s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .player-box.wind-up {
   animation: none;
-  transform: translateX(-50%) translateY(130px);
-  transition: transform 0.14s ease-in;
+  transform: translateX(-50%) translateY(115%);
+  transition: transform 2.85s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hand-box.kachow-snap {
+  animation: kachowBurst 0.32s cubic-bezier(0.22, 1.4, 0.36, 1);
 }
 
 .hand-box.celebrate {
-  animation: handPump 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: handPump 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hand-box.out-rattle {
-  animation: handRattle 0.4s ease-in-out;
+  animation: handRattle 0.45s ease-in-out;
 }
 
 .hand-box img {
   height: 100%;
   width: auto;
   object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
 .cpu-box img {
@@ -57,6 +63,45 @@
 
 .player-box img {
   object-position: bottom center;
+}
+
+/* Fixed Number Badges Right Beside Each Hand */
+.throw-badge {
+  position: fixed;
+  left: calc(50% + 145px);
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #fdf6e3;
+  border: 4px solid #5c4328;
+  color: #5c4328;
+  font-size: 32px;
+  font-weight: 900;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 5px 0 #5c4328;
+  z-index: 30;
+  animation: badgePop 0.22s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.cpu-badge {
+  top: 24vh;
+}
+
+.player-badge {
+  bottom: 24vh;
+}
+
+@keyframes kachowBurst {
+  0% { transform: translateX(-50%) scale(1.18); }
+  60% { transform: translateX(-50%) scale(0.95); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+
+@keyframes badgePop {
+  0% { transform: scale(0.3); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
 }
 
 @keyframes idlePlayer {

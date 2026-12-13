@@ -75,12 +75,15 @@
   <!-- Top-Right Status -->
   <div id="status-text" class="status-text">Your Toss! Call Odd or Even:</div>
 
-  <!-- Hands Arena with Side Number Badges -->
+  <!-- Computer Taunt Speech Bubble -->
+  <div id="cpu-taunt" class="taunt-bubble" style="display: none;"></div>
+
+  <!-- Hands Arena + Independent Side Number Badges -->
   <div class="arena">
     <div class="hand-box cpu-box">
       <img id="cpu-hand" src="hands/images/0.png" alt="Computer Hand" />
-      <div id="cpu-num-badge" class="throw-badge cpu-badge" style="display: none;">0</div>
     </div>
+    <div id="cpu-num-badge" class="throw-badge cpu-badge" style="display: none;">0</div>
 
     <div id="toss-panel" class="controls-row center-controls">
       <button onclick="pickOddEven('ODD')">Odd</button>
@@ -94,8 +97,8 @@
 
     <div class="hand-box player-box">
       <img id="player-hand" src="hands/images/0.png" alt="Your Hand" />
-      <div id="player-num-badge" class="throw-badge player-badge" style="display: none;">0</div>
     </div>
+    <div id="player-num-badge" class="throw-badge player-badge" style="display: none;">0</div>
   </div>
 
   <!-- Shot Clock Above Bottom-Left Numpad -->
@@ -127,6 +130,7 @@
 
   <script src="hands/hands.js"></script>
   <script src="effects/effects.js"></script>
+  <script src="effects/taunts.js"></script>
   <script src="ui/timer.js"></script>
   <script src="logic/state.js"></script>
   <script src="logic/random.js"></script>

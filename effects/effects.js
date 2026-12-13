@@ -1,20 +1,24 @@
 const fxLayerEl = document.getElementById("fx-layer");
 const bodyEl = document.getElementById("game-body");
 
-const MEME_FILES = Array.of(
-  "effects/memes/1.png",
-  "effects/memes/2.png",
-  "effects/memes/3.png",
-  "effects/memes/4.png",
-  "effects/memes/5.png",
-  "effects/memes/6.png"
-);
+const MEME_NUMBERS = Array.of(1, 2, 3, 4, 5, 6);
+const MEME_EXTS = Array.of("png", "jpg", "jpeg", "webp", "PNG", "JPG");
 
 let lastMemeIndex = -1;
 let isMemeActive = false;
 
+function loadMemeWithFallback(imgEl, memeNum, extIdx, onFail) {
+  if (extIdx >= MEME_EXTS.length) {
+    onFail();
+    return;
+  }
+  const ext = MEME_EXTS.at(extIdx);
+  imgEl.onerror = () => loadMemeWithFallback(imgEl, memeNum, extIdx + 1, onFail);
+  imgEl.src = `effects/memes/${memeNum}.${ext}`;
+}
+
 function playSubtleMeme(onDone) {
-  if (MEME_FILES.length === 0 || isMemeActive) {
+  if (isMemeActive) {
     if (onDone) onDone();
     return;
   }
@@ -22,9 +26,9 @@ function playSubtleMeme(onDone) {
   isMemeActive = true;
   gameState.isPaused = true;
 
-  let index = Math.floor(Math.random() * MEME_FILES.length);
-  if (index === lastMemeIndex && MEME_FILES.length > 1) {
-    index = (index + 1) % MEME_FILES.length;
+  let index = Math.floor(Math.random() * MEME_NUMBERS.length);
+  if (index === lastMemeIndex && MEME_NUMBERS.length > 1) {
+    index = (index + 1) % MEME_NUMBERS.length;
   }
   lastMemeIndex = index;
 
@@ -32,14 +36,14 @@ function playSubtleMeme(onDone) {
   stage.className = "subtle-meme-stage";
 
   const img = document.createElement("img");
-  img.src = MEME_FILES.at(index);
   img.className = "subtle-meme-full";
-  img.onerror = () => {
+
+  loadMemeWithFallback(img, MEME_NUMBERS.at(index), 0, () => {
     stage.remove();
     isMemeActive = false;
     gameState.isPaused = false;
     if (onDone) onDone();
-  };
+  });
 
   stage.appendChild(img);
   document.body.appendChild(stage);
@@ -57,7 +61,7 @@ function triggerCallout(text, styleClass = "") {
   el.className = `callout ${styleClass}`;
   el.textContent = text;
   fxLayerEl.appendChild(el);
-  setTimeout(() => el.remove(), 1300);
+  setTimeout(() => el.remove(), 900);
 }
 
 function triggerScreenShake() {
@@ -69,13 +73,13 @@ function triggerScreenShake() {
 function playPlayerActionFX(eventType, value = 0, onComplete) {
   if (eventType === "FOUR") {
     triggerCallout("FOUR!", "callout-big");
-    if (Math.random() < 0.45) {
+    if (Math.random() < 0.6) {
       playSubtleMeme(onComplete);
       return;
     }
   } else if (eventType === "SIX") {
     triggerCallout("SIXER!", "callout-big");
-    if (Math.random() < 0.65) {
+    if (Math.random() < 0.75) {
       playSubtleMeme(onComplete);
       return;
     }
